@@ -39,9 +39,9 @@ Output: 99
 ## Solution
 
 **Language:** Java  
-**Runtime:** 13 ms (beats 12.46%)  
-**Memory:** 47.2 MB (beats 6.10%)  
-**Submitted:** 2026-12-03T05:03:36.896Z  
+**Runtime:** 0 ms  
+**Memory:** 42.1 MB  
+**Submitted:** 2026-12-03T05:05:26.897Z  
 
 ```java
 class Solution {
@@ -66,14 +66,23 @@ class Solution {
     //     return ans;
     // }
 
-    public int singleNumber(int[] nums) {
-    Map<Integer, Integer> map = new HashMap<>();
-    for (int x : nums)
-        map.put(x, map.getOrDefault(x, 0) + 1);
-    for (int x : map.keySet())
-        if (map.get(x) == 1) return x;
-    return -1;
-}   
+    // public int singleNumber(int[] nums) {
+    // Map<Integer, Integer> map = new HashMap<>();
+    // for (int x : nums)
+    //     map.put(x, map.getOrDefault(x, 0) + 1);
+    // for (int x : map.keySet())
+    //     if (map.get(x) == 1) return x;
+    // return -1;
+    // }
+     public int singleNumber(int[] nums) {
+        Set<Integer> seen = new HashSet<>();
+        for (int x : nums) {
+            if (!seen.add(x)) {
+                seen.remove(x);  // appeared twice → remove
+            }
+        }
+        return seen.iterator().next();
+    }   
 }
 
 
