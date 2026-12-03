@@ -39,33 +39,44 @@ Output: 99
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1133 ms (beats 5.56%)  
-**Memory:** 45.7 MB (beats 54.31%)  
-**Submitted:** 2026-12-03T05:01:17.047Z  
+**Runtime:** 13 ms (beats 12.46%)  
+**Memory:** 47.2 MB (beats 6.10%)  
+**Submitted:** 2026-12-03T05:03:36.896Z  
 
 ```java
 class Solution {
+    // public int singleNumber(int[] nums) {
+    //     int ans = 0;
+    //     for(int i=0;i<nums.length;i++){
+    //         int count=0;
+    //         int j = 0;
+    //         while(j<nums.length){
+    //             if(nums[i]==nums[j]){
+    //                 count++;
+    //                 j++;
+    //             }
+    //             else{
+    //                 j++;
+    //             }
+    //         }
+    //         if(count==1){
+    //             ans= nums[i];
+    //         }
+    //     }
+    //     return ans;
+    // }
+
     public int singleNumber(int[] nums) {
-        int ans = 0;
-        for(int i=0;i<nums.length;i++){
-            int count=0;
-            int j = 0;
-            while(j<nums.length){
-                if(nums[i]==nums[j]){
-                    count++;
-                    j++;
-                }
-                else{
-                    j++;
-                }
-            }
-            if(count==1){
-                ans= nums[i];
-            }
-        }
-        return ans;
-    }
+    Map<Integer, Integer> map = new HashMap<>();
+    for (int x : nums)
+        map.put(x, map.getOrDefault(x, 0) + 1);
+    for (int x : map.keySet())
+        if (map.get(x) == 1) return x;
+    return -1;
+}   
 }
+
+
 ```
 
 ---
