@@ -48,34 +48,32 @@ Explanation: The numbers 1, 3, 9, 10, and 17 are all present on at least one of 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 9 ms (beats 14.49%)  
-**Memory:** 82 MB (beats 35.61%)  
-**Submitted:** 2026-12-17T07:11:03.591Z  
+**Runtime:** 1 ms (beats 88.82%)  
+**Memory:** 82.1 MB (beats 22.36%)  
+**Submitted:** 2026-12-17T07:11:53.003Z  
 
 ```java
-class Solution {
-    public int diagonalPrime(int[][] nums) {
-        int n = nums.length;
-        int ans = 0;
-        for (int i = 0; i < n; ++i) {
-            if (isPrime(nums[i][i])) {
-                ans = Math.max(ans, nums[i][i]);
+l = greater;
+                }
             }
-            if (isPrime(nums[i][n - i - 1])) {
-                ans = Math.max(ans, nums[i][n - i - 1]);
-            }
-        }
-        return ans;
-    }
+            if(nums[i][nums.length - i - 1] > val){
+                greater = nums[i][nums.length - i - 1];
+                boolean prime = true;
 
-    private boolean isPrime(int x) {
-        if (x < 2) return false;
-        for (int i = 2; i <= x / i; ++i) {
-            if (x % i == 0) return false;
+                for(int j = 2; j*j <= greater; j++){
+                   if(greater%j == 0){
+                    prime = false;
+                    break;
+                }
+            }
+            if(prime && greater > 1){
+                val = greater;
+            }
         }
-        return true;
     }
-}   
+    return val;
+    }
+}
 ```
 
 ---
