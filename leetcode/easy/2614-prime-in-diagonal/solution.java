@@ -1,23 +1,21 @@
-class Solution {
-    public int diagonalPrime(int[][] nums) {
-        int n = nums.length;
-        int ans = 0;
-        for (int i = 0; i < n; ++i) {
-            if (isPrime(nums[i][i])) {
-                ans = Math.max(ans, nums[i][i]);
+l = greater;
+                }
             }
-            if (isPrime(nums[i][n - i - 1])) {
-                ans = Math.max(ans, nums[i][n - i - 1]);
-            }
-        }
-        return ans;
-    }
+            if(nums[i][nums.length - i - 1] > val){
+                greater = nums[i][nums.length - i - 1];
+                boolean prime = true;
 
-    private boolean isPrime(int x) {
-        if (x < 2) return false;
-        for (int i = 2; i <= x / i; ++i) {
-            if (x % i == 0) return false;
+                for(int j = 2; j*j <= greater; j++){
+                   if(greater%j == 0){
+                    prime = false;
+                    break;
+                }
+            }
+            if(prime && greater > 1){
+                val = greater;
+            }
         }
-        return true;
     }
-}   
+    return val;
+    }
+}
